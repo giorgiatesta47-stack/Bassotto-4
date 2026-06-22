@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dachshund Notion Widget</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:transparent;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    font-family:'Georgia', serif;
+}
+
+.widget{
+    width:420px;
+    max-width:92vw;
+    background:#f4f1eb;
+    border-radius:22px;
+    padding:26px 22px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+    backdrop-filter:blur(8px);
+}
+
+.dog-container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    margin-bottom:18px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.month-title{
+    font-size:22px;
+    letter-spacing:4px;
+    font-weight:400;
+    color:#202020;
+}
+
+.nav-btn{
+    border:none;
+    background:none;
+    font-size:24px;
+    cursor:pointer;
+    color:#777;
+    transition:0.2s ease;
+}
+
+.nav-btn:hover{
+    color:#000;
+    transform:scale(1.15);
+}
+
+.week-container{
+    border-top:1px solid #d7d0c7;
+    padding-top:18px;
+}
+
+.week-grid{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    text-align:center;
+}
+
+.day-header{
+    font-family:Arial, sans-serif;
+    font-size:11px;
+    color:#8b857d;
+    margin-bottom:10px;
+    letter-spacing:1px;
+}
+
+.day-number{
+    height:38px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    font-size:17px;
+    color:#2b2b2b;
+}
+
+.other-month{
+    color:#b7b0a7;
+}
+
+.today-marker{
+    font-weight:bold;
+}
+
+.today-marker::after{
+    content:'';
+    position:absolute;
+    bottom:3px;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:#000;
+}
+
+@keyframes wag{
+    0%{transform:rotate(-12deg);}
+    50%{transform:rotate(12deg);}
+    100%{transform:rotate(-12deg);}
+}
+
+@keyframes floatDog{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-2px);}
+    100%{transform:translateY(0px);}
+}
+
+@keyframes blink{
+    0%,92%,100%{transform:scaleY(1);}
+    95%{transform:scaleY(0.1);}
+}
+
+.dog-svg{
+    animation:floatDog 3s ease-in-out infinite;
+}
+
+.tail{
+    transform-origin:50px 70px;
+    animation:wag 0.35s ease-in-out infinite;
+}
+
+.eye{
+    animation:blink 4s infinite;
+    transform-origin:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="widget">
+
+    <div class="dog-container">
+        <svg class="dog-svg" width="240" height="120" viewBox="0 0 240 120">
+
+            <g class="tail">
+                <path d="M38 70 Q10 45 22 20"
+                      stroke="#1a1a1a"
+                      stroke-width="6"
+                      fill="none"
+                      stroke-linecap="round"/>
+            </g>
+
+            <rect x="40" y="48"
+                  rx="28"
+                  ry="28"
+                  width="125"
+                  height="42"
+                  fill="#111"/>
+
+            <rect x="145" y="42"
+                  width="24"
+                  height="20"
+                  rx="10"
+                  fill="#111"/>
+
+            <circle cx="182" cy="48"
+                    r="24"
+                    fill="#111"/>
+
+            <ellipse cx="200" cy="53"
+                     rx="16"
+                     ry="10"
+                     fill="#111"/>
+
+            <ellipse cx="175"
+                     cy="65"
+                     rx="10"
+                     ry="22"
+                     fill="#1d1d1d"
+                     transform="rotate(15 175 65)"/>
+
+            <ellipse cx="198"
+                     cy="58"
+                     rx="6"
+                     ry="4"
+                     fill="#b6763f"/>
+
+            <ellipse cx="92"
+                     cy="83"
+                     rx="22"
+                     ry="5"
+                     fill="#b6763f"
+                     opacity="0.9"/>
+
+            <rect x="60" y="84"
+                  width="8"
+                  height="26"
+                  rx="4"
+                  fill="#111"/>
+
+            <rect x="84" y="84"
+                  width="8"
+                  height="26"
+                  rx="4"
+                  fill="#111"/>
+
+            <rect x="130" y="84"
+                  width="8"
+                  height="26"
+                  rx="4"
+                  fill="#111"/>
+
+            <rect x="152" y="84"
+                  width="8"
+                  height="26"
+                  rx="4"
+                  fill="#111"/>
+
+            <g class="eye">
+                <circle cx="178" cy="43" r="4" fill="#fff"/>
+                <circle cx="178" cy="43" r="2" fill="#000"/>
+
+                <circle cx="191" cy="45" r="4" fill="#fff"/>
+                <circle cx="191" cy="45" r="2" fill="#000"/>
+            </g>
+
+            <circle cx="212" cy="54"
+                    r="3"
+                    fill="#000"/>
+        </svg>
+    </div>
+
+    <div class="header">
+        <button class="nav-btn" id="prevWeek">‹</button>
+        <div class="month-title" id="monthLabel"></div>
+        <button class="nav-btn" id="nextWeek">›</button>
+    </div>
+
+    <div class="week-container">
+        <div class="week-grid" id="weekHeaders"></div>
+        <div class="week-grid" id="weekDays"></div>
+    </div>
+</div>
+
+<script>
+const monthLabel = document.getElementById("monthLabel");
+const weekHeaders = document.getElementById("weekHeaders");
+const weekDays = document.getElementById("weekDays");
+const prevBtn = document.getElementById("prevWeek");
+const nextBtn = document.getElementById("nextWeek");
+
+const months = [
+"GENNAIO","FEBBRAIO","MARZO","APRILE","MAGGIO","GIUGNO",
+"LUGLIO","AGOSTO","SETTEMBRE","OTTOBRE","NOVEMBRE","DICEMBRE"
+];
+
+const daysShort = ["D","L","M","M","G","V","S"];
+
+let currentDate = new Date();
+const realToday = new Date();
+
+daysShort.forEach(day=>{
+    const div=document.createElement("div");
+    div.className="day-header";
+    div.innerText=day;
+    weekHeaders.appendChild(div);
+});
+
+function renderWeek(){
+
+    weekDays.innerHTML="";
+
+    const currentDayOfWeek=currentDate.getDay();
+
+    const startOfWeek=new Date(currentDate);
+    startOfWeek.setDate(currentDate.getDate()-currentDayOfWeek);
+
+    const middleWeekDate=new Date(startOfWeek);
+    middleWeekDate.setDate(startOfWeek.getDate()+3);
+
+    monthLabel.innerText=months[middleWeekDate.getMonth()];
+
+    for(let i=0;i<7;i++){
+
+        const walkDate=new Date(startOfWeek);
+        walkDate.setDate(startOfWeek.getDate()+i);
+
+        const dayDiv=document.createElement("div");
+        dayDiv.className="day-number";
+        dayDiv.innerText=walkDate.getDate();
+
+        if(walkDate.getMonth()!==middleWeekDate.getMonth()){
+            dayDiv.classList.add("other-month");
+        }
+
+        if(
+            walkDate.getDate()===realToday.getDate() &&
+            walkDate.getMonth()===realToday.getMonth() &&
+            walkDate.getFullYear()===realToday.getFullYear()
+        ){
+            dayDiv.classList.add("today-marker");
+        }
+
+        weekDays.appendChild(dayDiv);
+    }
+}
+
+prevBtn.addEventListener("click",()=>{
+    currentDate.setDate(currentDate.getDate()-7);
+    renderWeek();
+});
+
+nextBtn.addEventListener("click",()=>{
+    currentDate.setDate(currentDate.getDate()+7);
+    renderWeek();
+});
+
+renderWeek();
+</script>
+
+</body>
+</html>
